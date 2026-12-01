@@ -91,7 +91,7 @@ jobs:
           for name in AWS_REGION AWS_ACCOUNT_ID AWS_CLUSTER_NAME ECR_REPOSITORY TRACKER_HOST CERTIFICATE_ARN AWS_ROLE_ARN; do
             [[ -n "${!name}" ]] || { echo "Missing variable: $name" >&2; exit 1; }
           done
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5
         with:
           aws-region: ${{ env.AWS_REGION }}
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
